@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who Flies Aveo · mockup</title>
+  <meta name="description" content="Talk to Aveo Engineering. Certified lighting, composite structures, UAV systems and defense electronics, engineered in the Czech Republic, supported worldwide." />
+  <meta property="og:site_name" content="Aveo Engineering" />
+  <meta property="og:url" content="https://www.aveoengineering.com/contact-aveo" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact · Aveo Engineering Group" />
+  <meta property="og:description" content="Talk to Aveo Engineering. Certified lighting, composite structures, UAV systems and defense electronics, engineered in the Czech Republic, supported worldwide." />
+  <meta property="og:image" content="https://www.aveoengineering.com/media/og-aveo-bold.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.aveoengineering.com/media/og-aveo-bold.png" />
+  <link rel="stylesheet" href="https://www.aveoengineering.com/fonts/aveo-fonts-v2.css" />
+  <style>
+:root {
+  --bg: #07080a;
+  --bg-2: #0e1014;
+  --panel: #0b0d10;
+  --text: #f4f5f6;
+  --text-muted: rgba(244,245,246,0.60);
+  --steel: #8b95a3;
+  --hair: rgba(255,255,255,0.10);
+  --hair-strong: rgba(255,255,255,0.18);
+  --red: #EC2125;
+  --red-soft: rgba(236, 33, 37,0.45);
+  --page-pad: clamp(24px, 5vw, 88px);
+  --maxw: 1600px;
+  --btn-radius: 2px;
+}
+* , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: "Inter Tight", sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #fff; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; border: none; background: none; cursor: pointer; }
+sup { font-size: 0.52em; vertical-align: super; line-height: 0; }
+
+/* ===== HEADER / NAV (matches main site) ===== */
+.header { position: fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content: center;
+  padding: 18px var(--page-pad); transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+  background: rgba(7,8,10,0.9); backdrop-filter: blur(7px); border-bottom: 1px solid var(--hair); }
+.header.is-stuck { background: rgba(7,8,10,0.96); backdrop-filter: blur(8px); border-bottom-color: var(--hair-strong); }
+.logo { position:absolute; left: var(--page-pad); top: 50%; transform: translateY(-50%); display:flex; align-items:center; }
+.logo__img { display:block; width:auto; height: clamp(26px,2.4vw,34px); }
+.nav { display:inline-flex; align-items:center; gap: clamp(20px,2.6vw,40px); padding:0; border:none; background:none; box-shadow:none; }
+.nav__link { position:relative; white-space:nowrap; font-size: clamp(11px,0.9vw,13px); font-weight:600;
+  text-transform: uppercase; letter-spacing: 0.18em; color: var(--steel); transition: color 0.22s ease; }
+.nav__link::after { content:""; position:absolute; left:0; right:100%; bottom:-7px; height:1px; background: var(--red);
+  transition: right 0.28s cubic-bezier(0.16,1,0.3,1); }
+.nav__link:hover { color:#fff; }
+.nav__link:hover::after { right:0; }
+.nav__link--active { color:#fff; }
+.nav__link--active::after { right:0; }
+/* dropdown */
+.nav__item { position: relative; display: inline-flex; align-items: center; }
+.nav__menu { position: absolute; top: calc(100% + 20px); left: 50%; transform: translateX(-50%) translateY(6px);
+  display: flex; flex-direction: column; gap: 2px; min-width: 156px; padding: 8px;
+  background: linear-gradient(12deg, rgba(255,255,255,0.08) -43%, rgba(255,255,255,0) 104%), rgba(10,12,15,0.72); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,0.7); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease; z-index: 60; }
+.nav__menu::before { content:""; position:absolute; top:-22px; left:0; right:0; height:22px; }
+.nav__item:hover .nav__menu, .nav__item:focus-within .nav__menu { opacity:1; visibility:visible; pointer-events:auto; transform: translateX(-50%) translateY(0); }
+.nav__menu a { display:block; padding: 9px 14px; font-size: 11.5px; font-weight:600; text-transform:uppercase; letter-spacing: 0.14em;
+  color: var(--steel); border-radius: 8px; transition: color 0.18s ease, background 0.18s ease;  white-space: nowrap;}
+.nav__menu a:hover { color:#fff; background: rgba(255,255,255,0.06); }
+.nav__menu a.is-active { color:#fff; }
+
+
+/* ===== LAYOUT ===== */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--page-pad); }
+
+/* ===== HERO ===== */
+.chero { padding: clamp(150px,17vw,240px) 0 clamp(56px,7vw,96px); position: relative; overflow: hidden; }
+.chero__bg { position:absolute; inset:0; z-index:0; }
+.chero__bg img { width:100%; height:100%; object-fit: cover; object-position: center 42%; }
+.chero__bg::after { content:""; position:absolute; inset:0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.68) 30%, rgba(0,0,0,0.46) 55%, rgba(0,0,0,0.18) 100%); }
+.chero::before { content:""; position:absolute; top:0; left:0; right:0; height:1px; z-index:1; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05) 20%, rgba(255,255,255,0.05) 80%, transparent); }
+.chero__ghost { position:absolute; right: calc(var(--page-pad) - 0.06em); bottom: -0.30em; z-index:0; pointer-events:none; user-select:none;
+  font-family:"Saira Condensed","Inter Tight",sans-serif; font-style:italic; font-weight:800; text-transform:uppercase;
+  font-size: clamp(180px,26vw,440px); line-height:0.72; letter-spacing:-0.02em;
+  background: linear-gradient(180deg, rgba(255,255,255,0.055), transparent 78%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.chero__in { position:relative; z-index:1; max-width: 940px; padding-top: clamp(14px,2.4vw,40px); }
+.chero__rule { width: 46px; height: 2px; background: var(--red); margin-bottom: 22px; }
+.chero__eyebrow { display:inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--steel); }
+.chero__title { font-family:"Inter Tight",sans-serif; font-weight:600; color:#fafafa; max-width: 22ch;
+  font-size: clamp(42px,5.6vw,80px); line-height:1.02; letter-spacing:-0.02em; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+.chero__sub { margin-top: clamp(18px,2vw,26px); max-width: 560px; color: #d0d0d0;
+  font-size: clamp(15px,1.15vw,18px); line-height: 1.55; text-wrap: pretty; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+.chero__anchor { color:#fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.4);
+  transition: text-decoration-color 0.2s ease, color 0.2s ease; }
+.chero__anchor:hover { color:#fff; text-decoration-color:#fff; }
+
+/* ===== MAIN GRID ===== */
+.cmain { padding: clamp(20px,3vw,44px) 0 clamp(16px,2vw,26px); }
+.cmain__grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: clamp(46px,6vw,120px); align-items: start; }
+
+/* ---- form ---- */
+.cform__label-top { font-family:"Chakra Petch",monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--steel); }
+.cform__promise { margin-top: 8px; color: var(--text-muted); font-size: clamp(14px,1.05vw,16px); line-height:1.5; max-width: 460px; }
+.cform { margin-top: clamp(28px,3vw,40px); display: flex; flex-direction: column; gap: clamp(18px,1.8vw,24px); }
+.cform__row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px,1.6vw,22px); }
+.cfield { display: flex; flex-direction: column; gap: 9px; }
+.cfield[hidden] { display: none !important; }
+.cfield label { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); }
+.cfield input, .cfield textarea, .cfield select {
+  background: rgba(255,255,255,0.025); border: 1px solid var(--hair); border-radius: 4px; color: #fff;
+  font-family: inherit; font-size: 16px; padding: 14px 16px; transition: border-color 0.2s ease, background 0.2s ease; width: 100%; }
+.cfield textarea { resize: vertical; min-height: 130px; line-height: 1.5; }
+.cfield input::placeholder, .cfield textarea::placeholder { color: rgba(255,255,255,0.32); }
+.cfield input:focus, .cfield textarea:focus, .cfield select:focus { outline: none; border-color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.05); }
+.cfield select { appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%238b95a3' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px; }
+.cfield select option { background: #0e1014; color: #fff; }
+.cfield select:invalid { color: rgba(255,255,255,0.32); }
+.cform__foot { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 4px; }
+.cform__send { display: inline-flex; align-items: center; gap: 11px; background: #fff; color: #000; font-weight: 600; font-size: 15px;
+  letter-spacing: 0.01em; padding: 15px 32px; border-radius: var(--btn-radius); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.cform__send:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -12px rgba(255,255,255,0.4); }
+.cform__send svg { width: 9px; height: 9px; }
+.cform__hint { font-size: 13px; color: rgba(255,255,255,0.4); }
+.cform.is-sent { display: none; }
+.cform__done { display: none; border: 1px solid var(--hair); border-left: 2px solid var(--red); background: rgba(255,255,255,0.02);
+  border-radius: 4px; padding: clamp(26px,3vw,38px); margin-top: clamp(28px,3vw,40px); }
+.cform__done.show { display: block; }
+.cform__done h3 { font-family:"Saira Condensed","Inter Tight",sans-serif; text-transform:uppercase; font-weight:700; font-size: clamp(24px,2.4vw,34px); }
+.cform__done p { margin-top: 10px; color: var(--text-muted); font-size: 16px; line-height: 1.55; max-width: 460px; }
+
+/* ---- info rail ---- */
+.cinfo { display: flex; flex-direction: column; }
+.cinfo__block { padding: clamp(24px,2.6vw,32px) 0; border-top: 1px solid var(--hair); }
+.cinfo__block:first-child { padding-top: 0; border-top: none; }
+.cinfo__k { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--steel); margin-bottom: 14px; }
+.cinfo__mail { font-family:"Inter Tight",sans-serif; font-weight:500; font-size: clamp(16px,1.35vw,18px); color:#fff; letter-spacing:-0.005em;
+  display:inline-block; transition: color 0.2s ease; }
+.cinfo__mail:hover { color: var(--red); }
+.cinfo__mails { display: flex; flex-direction: column; gap: 16px; }
+.cinfo__mailrow { display: flex; flex-direction: column; gap: 3px; }
+.cinfo__mailtag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: var(--steel); }
+.cinfo__mailrow .cinfo__mail { font-size: clamp(16px,1.35vw,18px); }
+.cinfo__note { margin-top: 9px; color: var(--text-muted); font-size: 14px; line-height:1.5; }
+.cinfo__offices { display: flex; flex-direction: column; gap: 20px; }
+.cinfo__office .city { display:block; color:#fff; font-weight:600; font-size: 16px; margin-bottom: 4px; }
+.cinfo__office .tag { color: var(--red); font-weight:600; font-size: 11px; letter-spacing:0.14em; text-transform:uppercase; margin-left: 10px; }
+/* Headquarters row links through to the address on a map. */
+.cinfo__office .officelink { display:inline-block; }
+.cinfo__office .officelink .city { transition: color 0.18s ease; }
+.cinfo__office .officelink:hover .city { color: var(--red); }
+.cinfo__office .pin { display:inline-block; width:11px; height:11px; margin-left:8px; vertical-align: 0;
+  fill: var(--steel); transition: fill 0.18s ease; }
+.cinfo__office .officelink:hover .pin { fill: var(--red); }
+.cinfo__office .officelink:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.cinfo__office p { color: var(--text-muted); font-size: 14.5px; line-height:1.55; }
+.cinfo__socials { display: flex; gap: 12px; }
+.cinfo__soc { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair-strong); display:flex; align-items:center; justify-content:center;
+  color: rgba(255,255,255,0.82); transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease; }
+.cinfo__soc:hover { border-color: var(--red); color:#fff; background: rgba(236, 33, 37,0.1); }
+.cinfo__soc svg { width: 19px; height: 19px; }
+
+/* ===== KEY CONTACTS ===== */
+.reps { border-top: 1px solid var(--hair); padding: clamp(44px,5vw,72px) 0 clamp(20px,2.4vw,32px); }
+.reps__k { display:block; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--steel); margin-bottom: clamp(24px,3vw,38px); }
+.reps__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px,3vw,48px) clamp(28px,3.4vw,56px); }
+.rep { display: flex; flex-direction: column; }
+.rep__role { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; color: var(--steel); line-height: 1.4; }
+.rep__name { margin-top: 8px; font-family:"Inter Tight",sans-serif; font-weight: 600; font-size: clamp(18px,1.5vw,21px); color: #fff; letter-spacing: -0.005em; }
+.rep__meta { margin-top: 10px; color: var(--text-muted); font-size: 14.5px; line-height: 1.6; flex: 1; }
+.rep__link { margin-top: 12px; font-family:"Inter Tight",sans-serif; font-weight: 500; font-size: 15px; color: #fff; transition: color 0.2s ease; }
+.rep__link + .rep__link { margin-top: 4px; }
+.rep__link:hover { color: var(--red); }
+
+/* ===== MAILING CARD ===== */
+.mailband { border-top: 1px solid var(--hair); }
+.mailband__in { max-width: 900px; margin: 0 auto; padding: clamp(20px,2.4vw,32px) var(--page-pad); }
+.mailcard__title { font-family:"Saira Condensed","Inter Tight",sans-serif; text-transform:uppercase; font-weight:700; font-size: clamp(30px,3.4vw,46px); line-height:1.0; letter-spacing:-0.005em; color:#fff; }
+.mailcard { text-align: center; }
+.mailcard__sub { margin: 12px auto 0; color: var(--text-muted); font-size: clamp(15px,1.2vw,18px); line-height:1.5; max-width: 520px; }
+.mailcard__form { margin: clamp(24px,2.6vw,32px) auto 0; display:flex; gap: 12px; max-width: 560px; }
+.mailcard__input { flex:1; min-width:0; background: rgba(255,255,255,0.025); border:1px solid var(--hair); border-radius:4px; color:#fff;
+  font-family:inherit; font-size:16px; padding: 15px 18px; transition: border-color 0.2s ease, background 0.2s ease; }
+.mailcard__input::placeholder { color: rgba(255,255,255,0.32); }
+.mailcard__input:focus { outline:none; border-color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.05); }
+.mailcard__btn { flex:none; display:inline-flex; align-items:center; gap:11px; background:#fff; color:#000;
+  font-weight:600; font-size:15px; letter-spacing:0.01em; padding: 15px 30px; border-radius: var(--btn-radius);
+  transition: transform 0.2s ease, box-shadow 0.2s ease; white-space:nowrap; }
+.mailcard__btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -12px rgba(255,255,255,0.4); }
+.mailcard__btn svg { width: 9px; height: 9px; }
+.mailband.is-done .mailcard__form { display:none; }
+.mailcard__thanks { display:none; margin-top: clamp(18px,2vw,24px); color: rgba(255,255,255,0.9); font-size:16px; font-weight:500; }
+.mailband.is-done .mailcard__thanks { display:block; }
+
+/* ===== FOOTER SITEMAP (global fat footer / web map) ===== */
+.site-footer { position: relative; z-index: 2; padding: clamp(60px,8vw,110px) var(--page-pad) 0; background: var(--bg); }
+.sitemap { max-width: 1600px; margin: 0 auto; padding: clamp(44px,5vw,66px) 0 clamp(30px,3vw,42px);
+  border-top: 1px solid rgba(255,255,255,0.10); text-align: center; }
+.sitemap__cols { display: grid; grid-template-columns: repeat(4, max-content); justify-content: center; gap: clamp(30px,3.6vw,56px) clamp(46px,5vw,104px); }
+.sitemap__col { display: flex; flex-direction: column; align-items: center; gap: 11px; }
+.sitemap__head { font-family: "Inter Tight",sans-serif; font-size: clamp(15px,1.15vw,18px); font-weight: 700; color: #fff; letter-spacing: 0.005em; margin: 0 0 3px; }
+.sitemap__head + .sitemap__head, .sitemap a + .sitemap__head { margin-top: clamp(20px,2.2vw,30px); }
+.sitemap__col > .sitemap__head:not(:first-child) { margin-top: clamp(20px,2.2vw,30px); }
+.sitemap a { color: rgba(255,255,255,0.5); font-size: clamp(14.5px,1.15vw,17px); line-height: 1.25; letter-spacing: 0.005em; transition: color 0.18s ease; }
+.sitemap a:hover { color: #fff; }
+.sitemap__more { margin-top: clamp(38px,4.6vw,66px); font-size: clamp(15px,1.1vw,17px); color: rgba(255,255,255,0.52); }
+.sitemap__more a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.32); }
+.sitemap__more a:hover { text-decoration-color: var(--red); }
+.sitemap__bar { margin-top: clamp(22px,2.6vw,32px); padding-top: clamp(20px,2.2vw,26px); border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-wrap: wrap; gap: 12px 34px; align-items: center; justify-content: center;
+  font-size: clamp(13px,1vw,14.5px); color: rgba(255,255,255,0.55); }
+.sitemap__legal { display: inline-flex; flex-wrap: wrap; gap: 7px 13px; align-items: center; }
+.sitemap__legal a { color: rgba(255,255,255,0.5); font-size: inherit; line-height: 1.4; }
+.sitemap__legal a:hover { color: #fff; }
+.sitemap__legal .sep { color: rgba(255,255,255,0.2); }
+.sitemap__region { color: rgba(255,255,255,0.5); }
+
+/* ===== reveal ===== */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 1080px) {
+  .cmain__grid { grid-template-columns: 1fr; gap: clamp(44px,7vw,70px); }
+  .cinfo { border-top: 1px solid var(--hair); padding-top: clamp(36px,5vw,48px); }
+}
+
+/* Keyboard focus: always visible. :focus-visible = keyboard only, never on click. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid #EC2125 !important;
+  outline-offset: 2px !important;
+}
+input[type="checkbox"]:focus-visible { outline-offset: 3px !important; }
+
+/* Send inquiry as glass (2026-10-06), same as the homepage buttons */
+.cform__send { color: #fff; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: linear-gradient(12deg, rgba(255,255,255,0.08) -43%, rgba(255,255,255,0) 104%), rgba(255,255,255,0.02); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); box-shadow: 0 10px 34px rgba(0,0,0,0.35); }
+.cform__send:hover { border-color: rgba(255,255,255,0.32); background-color: rgba(255,255,255,0.05); }
+
+/* glass buttons and cards (2026-10-07), same material as the homepage */
+.mailcard__btn { color: #fff; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: linear-gradient(12deg, rgba(255,255,255,0.08) -43%, rgba(255,255,255,0) 104%), rgba(255,255,255,0.02); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); box-shadow: 0 10px 34px rgba(0,0,0,0.35); transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
+.mailcard__btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.32); background-color: rgba(255,255,255,0.05); box-shadow: 0 10px 34px rgba(0,0,0,0.35); }
+</style>
+<style id="aveo-mhdr">
+/* phones: logo + hamburger travel with the scroll, nothing behind them */
+@media (max-width:820px){
+  html.mnav-on .header,html.mnav-on .header.is-stuck{transition:none!important;background-color:transparent!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important;box-shadow:none!important}
+  html.mnav-on .header::before,html.mnav-on .header.is-stuck::before{content:none!important;background:none!important;opacity:0!important}
+  /* newsletter sits closer to the web map */
+  .mailband{padding-bottom:0!important;margin-bottom:0!important}
+  .mailband__in,.mailband > *{padding-bottom:0!important}
+  .mailband__in{padding-top:34px!important}
+  .mailband + .site-footer{padding-top:0!important}
+  .mailband + .site-footer .sitemap{margin-top:48px!important}
+  /* reps: 2 x 2, nothing truncated */
+  .reps__grid{grid-template-columns:1fr 1fr!important;gap:26px 14px!important}
+  .reps__grid .rep{min-width:0!important}
+  .reps__grid .rep *{overflow:visible!important;text-overflow:clip!important;white-space:normal!important;
+    overflow-wrap:anywhere;word-break:normal}
+  /* smaller supporting text, names stay as-is */
+  .reps__grid .rep__role,.reps__grid .rep__co,.reps__grid .rep__addr,
+  .reps__grid .rep__mail,.reps__grid .rep__tel,.reps__grid .rep a,
+  .reps__grid .rep p,.reps__grid .rep span:not(.rep__name){font-size:12.5px!important;line-height:1.45!important;letter-spacing:0.01em!important}
+  .reps__grid .rep__name,.reps__grid .rep h3,.reps__grid .rep h4,.reps__grid .rep strong{font-size:inherit!important}
+  /* email on one line inside a 164px column */
+  .reps__grid .rep a.rep__link,.reps__grid .rep__link{font-size:11px!important;letter-spacing:-0.006em!important;
+    white-space:nowrap!important;overflow-wrap:normal!important;display:block!important}
+
+  /* form: one field per row so labels/inputs always line up */
+  .cform__grid,.cform__row,.form__row{grid-template-columns:1fr!important;display:grid!important}
+  .cform__field label,.cform__field .label{min-height:0!important}
+
+  /* portrait building shot for phones */
+  .chero__bg img{object-position:center 58%!important;transform:scale(1.09)!important;transform-origin:center 58%!important}
+  .chero__in{padding-bottom:clamp(46px,11vh,84px)!important}
+
+  /* ===== phone typography: comfortable size, leading, block rhythm ===== */
+  .subcat__lead p,.frow__lede,.av-sub__text,.jolt-sub,.pshow__intro p,.mat__body p,.vfeat__copy p:not(.jolt-line),.c5-gd p,.comp__copy p,.comp__coatings p,.c5__copy p,.c5-grades p,
+  .about__copy p,.charity__copy p,.news__body p,.contact__lede,.abt__text p{
+    font-size:17px!important;line-height:1.64!important;letter-spacing:0.004em!important;text-wrap:pretty}
+  .pfacts li,.av-sub__list li,.frow__points li,.vfeat__points li,.c5-gd li,.c5__copy li,.comp__perf li{
+    font-size:16.5px!important;line-height:1.58!important;letter-spacing:0.004em!important;text-wrap:pretty}
+  .pfacts li + li,.av-sub__list li + li,.frow__points li + li,.vfeat__points li + li{margin-top:20px!important}
+  .pfacts li > b:first-child,.av-sub__list li > b:first-child,
+  .frow__points li > b:first-child,.vfeat__points li > b:first-child{
+    display:block!important;margin-bottom:3px!important;color:#fff!important;
+    font-weight:600!important;letter-spacing:0.005em!important}
+  .jolt-line{font-size:22px!important;line-height:1.22!important;margin-bottom:10px!important}
+
+  /* ===== read more ===== */
+  .rm{position:relative}
+  .rm.rm--closed{max-height:140px;overflow:hidden}
+  .rm.rm--closed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;
+    background:linear-gradient(180deg,rgba(7,8,10,0) 0%,rgba(7,8,10,0.92) 72%,rgba(7,8,10,1) 100%);pointer-events:none}
+  .rm{margin-bottom:0!important}
+  .rm.rm--closed::after{height:52px!important}
+  .rm-btn{display:inline-flex;align-items:center;gap:7px;margin:2px 0 0;padding:4px 0 8px;
+    background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    font-family:"Chakra Petch",monospace;font-size:11.5px;letter-spacing:0.16em;
+    text-transform:uppercase;color:#EC2125}
+  .rm-btn svg{width:9px;height:6px;transition:transform .32s cubic-bezier(0.16,1,0.3,1)}
+  .rm-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  /* fullscreen viewers own the top-right corner: hide the hamburger + header */
+  html:has(.lightbox.is-open) .mnav-btn,html:has(.vmodal.is-open) .mnav-btn,
+  html:has(.lightbox.is-open) .header,html:has(.vmodal.is-open) .header{display:none!important}
+  .lightbox,.vmodal{z-index:1400!important}
+  .lightbox__close,.vmodal__close{top:calc(env(safe-area-inset-top,0px) + 14px)!important;right:14px!important;
+    width:44px!important;height:44px!important;z-index:2!important}
+  /* phones: bare chevrons above the image, no circle */
+  .lightbox__nav{background:none!important;border:0!important;box-shadow:none!important;
+    width:56px!important;height:56px!important;z-index:3!important;
+    filter:drop-shadow(0 1px 3px rgba(0,0,0,0.85))!important}
+  .lightbox__nav svg{width:26px!important;height:26px!important;stroke-width:2}
+  .lightbox__nav--prev{left:2px!important}
+  .lightbox__nav--next{right:2px!important}
+  /* no sideways slop: the page must never pan horizontally */
+  html,body{overflow-x:clip!important;max-width:100%!important}
+  .subtile__arrow{display:none!important}
+  /* phones: no descriptive captions over images */
+  figcaption,.pcell__cap{display:none!important}
+}
+</style>
+<style id="aveo-mfoot">
+.sitemap__acc{display:none}
+@media (max-width:820px){
+.sitemap{margin-top:clamp(38px,9vw,60px);padding:clamp(8px,3vw,16px) 2px clamp(20px,5vw,28px)}
+  .sitemap__cols{display:none}
+  .sitemap__acc{display:block}
+  .smacc{border-top:1px solid rgba(255,255,255,0.12)}
+  .smacc:last-of-type{border-bottom:1px solid rgba(255,255,255,0.12)}
+  .smacc__head{width:100%;background:none;border:0;cursor:pointer;color:#f4f5f7;
+    font-family:"Inter Tight",sans-serif;font-size:15px;font-weight:500;letter-spacing:.005em;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 6px;text-align:left}
+  .smacc__head .chev{width:17px;height:17px;flex:none;color:rgba(255,255,255,.55);
+    transition:transform .32s cubic-bezier(0.16,1,0.3,1)}
+  .smacc.open .smacc__head .chev{transform:rotate(180deg)}
+  .smacc__body{overflow:hidden;max-height:0;opacity:0;
+    transition:max-height .4s cubic-bezier(0.16,1,0.3,1),opacity .3s ease}
+  .smacc.open .smacc__body{max-height:520px;opacity:1}
+  .smacc__body a{display:block;color:rgba(255,255,255,0.56);font-size:14.5px;line-height:1.2;
+    letter-spacing:.005em;padding:11px 6px 11px 6px}
+  .smacc__body a:active{color:rgba(236,33,37,.72)}
+  .smacc__body a:last-child{padding-bottom:16px}
+  .sitemap__more{margin-top:clamp(28px,6vw,38px);font-size:14px;padding:0 6px;text-align:left}
+  .sitemap__bar{gap:8px 18px;font-size:12px;text-align:left;justify-content:flex-start}
+}
+</style>
+  <link rel="canonical" href="https://www.aveoengineering.com/contact-aveo" />
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact · Aveo Engineering Group",
+    "url": "https://www.aveoengineering.com/contact-aveo",
+    "description": "Talk to Aveo Engineering. Certified lighting, composite structures, UAV systems and defense electronics, engineered in the Czech Republic, supported worldwide.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Aveo Engineering Group",
+      "url": "https://www.aveoengineering.com/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.aveoengineering.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://www.aveoengineering.com/contact-aveo"
+      }
+    ]
+  }
+]
+  </script>
+  <!-- AVEO-PLAUSIBLE:start --><script>
+  if (/(^|\.)aveoengineering\.com$/.test(location.hostname)) {
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)};plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init();
+    var znp=document.createElement('script');znp.async=true;znp.src='https://plausible.io/js/pa-Opx5wK_AkrVflYneGJR6Z.js';document.head.appendChild(znp);
+  }
+  </script><!-- AVEO-PLAUSIBLE:end -->
+  <link rel="icon" href="https://www.aveoengineering.com/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="512x512" href="https://www.aveoengineering.com/media/favicon-aveo-512.png?v=2" />
+  <link rel="apple-touch-icon" href="https://www.aveoengineering.com/media/favicon-aveo-180.png?v=2" />
+<link rel="stylesheet" href="partners.css" />
+<style>.gcw__scrim[hidden]{display:none}</style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <a class="logo" href="https://www.aveoengineering.com/" aria-label="Aveo Engineering">
+      <img class="logo__img" src="https://www.aveoengineering.com/media/aveo-logo-bold.svg" alt="Aveo Engineering" width="427" height="154" />
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav__item">
+        <a class="nav__link" href="https://www.aveoengineering.com/about-aveo">About</a>
+        <div class="nav__menu">
+          <a href="https://www.aveoengineering.com/about-aveo">About</a>
+          <a href="https://www.aveoengineering.com/charity-aveo">Charity</a>
+          <a href="https://www.aveoengineering.com/news-aveo">News</a>
+          <a href="https://www.aveoengineering.com/adventure-capital">Adventure Capital</a>
+        </div>
+      </div>
+      <a class="nav__link" href="https://www.aveoengineering.com/light-aveo">Light Aveo</a>
+      <a class="nav__link" href="https://www.aveoengineering.com/dark-aveo">Dark Aveo</a>
+      <a class="nav__link" href="https://www.aveoengineering.com/pro-aveo">Pro Aveo</a>
+      <a class="nav__link" href="https://www.aveoengineering.com/company">Company</a>
+      <a class="nav__link nav__link--active" href="https://www.aveoengineering.com/contact-aveo">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content">
+<div class="gbar"><div class="wrap gbar__in"><span class="gbar__who"><span class="gbar__dot"></span>Signed in as <strong>Christian Nielsen</strong>, Aveo Engineering</span><a class="gbar__out" href="#">Sign out</a></div></div>
+<section class="chero chero--plain"><div class="wrap"><div class="chero__in">
+<h1 class="chero__title">Who Flies Aveo</h1>
+<p class="chero__sub">Operators, OEMs and defense primes with Aveo lights in service. Select a company to see which light families they run.</p>
+</div></div></section>
+<section class="glib gcw"><div class="wrap">
+<div class="gcw__bar"><div class="glib__filters gcw__filters" role="tablist"><button type="button" role="tab" class="gchip gchip--on" data-cat="all">All</button><button type="button" role="tab" class="gchip" data-cat="Defense">Defense</button><button type="button" role="tab" class="gchip" data-cat="Government">Government</button><button type="button" role="tab" class="gchip" data-cat="OEM">Aircraft OEM</button><button type="button" role="tab" class="gchip" data-cat="eVTOL">eVTOL</button><button type="button" role="tab" class="gchip" data-cat="UAS">UAS</button><button type="button" role="tab" class="gchip" data-cat="Operators">Operators</button><button type="button" role="tab" class="gchip" data-cat="Research">Research</button></div>
+<label class="gcw__search"><span class="gcw__searchlabel">Search</span><input type="search" id="q" placeholder="Company, country or light"></label></div>
+<p class="gcw__count" id="count"></p>
+<div class="gcw__grid" id="grid"></div>
+<p class="gcw__empty" id="empty" hidden>Nothing matches. Clear the search or pick another type.</p>
+</div>
+<div class="gcw__scrim" id="scrim" hidden><aside class="gcw__panel" role="dialog" aria-modal="true" id="panel"></aside></div>
+</section>
+<script id="data" type="application/json">[{"id": "airbus", "name": "Airbus", "domain": "airbus.com", "country": "France", "category": "Defense", "members": ["Airbus Defence & Space", "Airbus Defence & Space SA", "Airbus Helicopters", "Airbus Helicopters Canada Limited", "Airbus Helicopters Deutschland GmbH", "Airbus Helicopters UK Ltd", "Airbus Helicopters, Inc."], "lights": ["Nebulon", "RedBaron", "Sapphire", "StealthViz", "Supernova FS", "Titan", "Ultra"]}, {"id": "boeing", "name": "Boeing", "domain": "boeing.com", "country": "USA", "category": "Defense", "members": ["Boeing Defense Australia Ltd", "Boeing Distribution Inc.", "The Boeing Company"], "lights": ["DroneV", "PowerBurst", "Samson", "Titan"]}, {"id": "aurora", "name": "Aurora Flight Sciences", "domain": "aurora.aero", "country": "USA", "category": "Defense", "members": ["Aurora Flight Sciences"], "lights": ["DroneV", "Supernova FS"]}, {"id": "wisk", "name": "Wisk Aero", "domain": "wisk.aero", "country": "USA", "category": "eVTOL", "members": ["Wisk Aero LLC"], "lights": ["RedBaron", "Ultra"]}, {"id": "sikorsky", "name": "Sikorsky", "domain": "lockheedmartin.com", "country": "USA", "category": "Defense", "members": ["Sikorsky Aircraft"], "lights": ["Hercules", "RedBaron"]}, {"id": "bell", "name": "Bell", "domain": "bellflight.com", "country": "USA", "category": "Defense", "members": ["Bell Textron Inc."], "lights": ["RedBaron", "Sapphire", "Titan", "Ultra"]}, {"id": "textron-systems", "name": "Textron Systems", "domain": "textronsystems.com", "country": "USA", "category": "Defense", "members": ["TEXTRON SYSTEMS AUSTRALIA PTY LTD", "TEXTRON SYSTEMS CORP."], "lights": ["MicroMax", "RedBaron"]}, {"id": "general-atomics", "name": "General Atomics", "domain": "ga.com", "country": "USA", "category": "Defense", "members": ["General Atomics", "General Atomics AeroTec Systems GmbH"], "lights": ["RedBaron", "Supernova FS", "Titan", "Ultra"]}, {"id": "aerovironment", "name": "AeroVironment", "domain": "avinc.com", "country": "USA", "category": "Defense", "members": ["AeroVironment Inc."], "lights": ["DroneV", "MicroMax", "RedBaron MicroDual"]}, {"id": "embraer", "name": "Embraer", "domain": "embraer.com", "country": "Brazil", "category": "Defense", "members": ["Embraer Defense & Security Inc.", "EMBRAER S.A."], "lights": ["Samson", "Ultra"]}, {"id": "elbit", "name": "Elbit Systems", "domain": "elbitsystems.com", "country": "Israel", "category": "Defense", "members": ["ELBIT SYSTEMS-MODI'IN UAS DIVI", "UAV Tactical Systems Ltd (U-TacS)"], "lights": ["Ultra"]}, {"id": "l3harris", "name": "L3Harris", "domain": "l3harris.com", "country": "USA", "category": "Defense", "members": ["Integrated Mission Systems / L3HARRIS TECHNOLOGIES"], "lights": ["MicroMax"]}, {"id": "rheinmetall", "name": "Rheinmetall", "domain": "rheinmetall.com", "country": "Germany", "category": "Defense", "members": ["Rheinmetall Technical Publications GmbH"], "lights": ["Ultra"]}, {"id": "indra", "name": "Indra", "domain": "indracompany.com", "country": "Spain", "category": "Defense", "members": ["Indra Sistemas S.A."], "lights": ["PowerBurst", "StealthViz"]}, {"id": "baykar", "name": "Baykar", "domain": "baykartech.com", "country": "Turkey", "category": "Defense", "members": ["Baykar Makina San. ve Tic. A.S."], "lights": ["DroneV"]}, {"id": "tai", "name": "Turkish Aerospace", "domain": "tusas.com", "country": "Turkey", "category": "Defense", "members": ["TAI A.S."], "lights": ["DroneV", "StealthViz", "Titan"]}, {"id": "snc", "name": "Sierra Nevada Corporation", "domain": "sncorp.com", "country": "USA", "category": "Defense", "members": ["Sierra Nevada Corporation"], "lights": ["Hercules"]}, {"id": "schiebel", "name": "Schiebel", "domain": "schiebel.net", "country": "Austria", "category": "Defense", "members": ["Schiebel El. Geräte GmbH"], "lights": ["StealthViz", "Ultra"]}, {"id": "patria", "name": "Patria", "domain": "patriagroup.com", "country": "Finland", "category": "Defense", "members": ["Patria Aviation Oy"], "lights": ["Titan"]}, {"id": "ruag", "name": "RUAG", "domain": "ruag.com", "country": "Germany", "category": "Defense", "members": ["RUAG Aerospace Services GmbH"], "lights": ["Hercules", "RedBaron", "Samson", "Titan", "Ultra"]}, {"id": "antonov", "name": "Antonov", "domain": "antonov.com", "country": "Ukraine", "category": "Defense", "members": ["ANTONOV Joint Stock Company"], "lights": ["Atlas NXT", "Hercules", "Omega", "RedBaron", "Titan", "Ultra"]}, {"id": "aero-vodochody", "name": "Aero Vodochody", "domain": "aero.cz", "country": "Czechia", "category": "Defense", "members": ["AERO Vodochody AEROSPACE a.s."], "lights": ["Hercules", "Pegatron", "PowerBurst", "RedBaron", "Titan", "Ultra"]}, {"id": "lom-praha", "name": "LOM Praha", "domain": "lompraha.cz", "country": "Czechia", "category": "Defense", "members": ["LOM PRAHA TRADE a.s.", "LOM PRAHA, s.p."], "lights": ["Pegatron", "RedBaron", "Sapphire", "Thor", "Titan"]}, {"id": "aircraft-industries", "name": "Aircraft Industries", "domain": "let.cz", "country": "Czechia", "category": "Defense", "members": ["Aircraft Industries, a.s."], "lights": ["RedBaron", "Titan"]}, {"id": "grob", "name": "Grob Aircraft", "domain": "grob-aircraft.com", "country": "Germany", "category": "Defense", "members": ["GROB Aircraft SE"], "lights": ["Atlas NXT", "Hercules", "RedBaron", "Ultra"]}, {"id": "edge", "name": "EDGE Group", "domain": "edgegroup.ae", "country": "UAE", "category": "Defense", "members": ["ADASI"], "lights": ["DroneV", "MicroMax", "Ultra"]}, {"id": "calidus", "name": "Calidus", "domain": "calidus.ae", "country": "UAE", "category": "Defense", "members": ["Calidus Aerospace", "Calidus Land Systems (CLS) Automotive Technologies LLC"], "lights": ["MicroMax", "Pegatron", "StealthViz", "Thor"]}, {"id": "paramount", "name": "Paramount Group", "domain": "paramountgroup.com", "country": "South Africa", "category": "Defense", "members": ["Paramount Aerospace Ind."], "lights": ["Hercules", "StealthViz", "Titan"]}, {"id": "aertec", "name": "Aertec", "domain": "aertecsolutions.com", "country": "Spain", "category": "Defense", "members": ["Aertec Defence and Aerial Systems, S.L.", "Aertec Solutions, S.L."], "lights": ["DroneV", "PowerBurst"]}, {"id": "tekever", "name": "Tekever", "domain": "tekever.com", "country": "Portugal", "category": "Defense", "members": ["TEKEVER UAS, S.A"], "lights": ["DroneV", "MicroMax"]}, {"id": "destinus", "name": "Destinus", "domain": "destinus.ch", "country": "Switzerland", "category": "Defense", "members": ["Destinus SA"], "lights": ["MicroMax", "Ultra"]}, {"id": "st-engineering", "name": "ST Engineering", "domain": "stengg.com", "country": "Singapore", "category": "Defense", "members": ["ST ENGINEERING ADVANCED NETWORKS & SENSORS PTE LTD"], "lights": ["DroneV"]}, {"id": "ptdi", "name": "PT Dirgantara Indonesia", "domain": "indonesian-aerospace.com", "country": "Indonesia", "category": "Defense", "members": ["PT. Dirgantara Indonesia"], "lights": ["Titan"]}, {"id": "fadea", "name": "FAdeA", "domain": "fadeasa.com.ar", "country": "Argentina", "category": "Defense", "members": ["FAdeA"], "lights": ["Hercules", "Pegatron", "StealthViz", "Titan", "Ultra"]}, {"id": "top-aces", "name": "Top Aces", "domain": "topaces.com", "country": "Canada", "category": "Defense", "members": ["Top Aces Inc."], "lights": ["Supernova FS"]}, {"id": "primoco", "name": "Primoco UAV", "domain": "uav-stol.com", "country": "Czechia", "category": "UAS", "members": ["Primoco UAV SE"], "lights": ["Hercules", "MicroMax", "Ultra"]}, {"id": "ideaforge", "name": "ideaForge", "domain": "ideaforgetech.com", "country": "India", "category": "UAS", "members": ["M/s ideaForge Technology Limited"], "lights": ["DroneV", "Posistrobe"]}, {"id": "gulfstream", "name": "Gulfstream", "domain": "gulfstream.com", "country": "USA", "category": "OEM", "members": ["Gulfstream Aerospace Corporation"], "lights": ["Nebulon", "Pegatron"]}, {"id": "jet-aviation", "name": "Jet Aviation", "domain": "jetaviation.com", "country": "Switzerland", "category": "OEM", "members": ["Jet Aviation Australia Pty Ltd"], "lights": ["Hercules", "RedBaron"]}, {"id": "babcock", "name": "Babcock", "domain": "babcockinternational.com", "country": "UK", "category": "OEM", "members": ["Babcock Mission Critical Services Design & Completions Ltd", "Babcock Mission Critical Services Fleet Management, S.A.U."], "lights": ["MicroMax", "Sapphire"]}, {"id": "pipistrel", "name": "Pipistrel", "domain": "pipistrel-aircraft.com", "country": "Slovenia", "category": "OEM", "members": ["PIPISTREL d.o.o.", "PIPISTREL VERTICAL Solutions d.o.o."], "lights": ["Atlas NXT", "MicroMax", "Posistrobe", "PowerBurst", "RedBaron", "Titan", "Ultra"]}, {"id": "tecnam", "name": "Tecnam", "domain": "tecnam.com", "country": "Italy", "category": "OEM", "members": ["Tecnam"], "lights": ["Hercules", "Ultra"]}, {"id": "daher", "name": "Daher", "domain": "daher.com", "country": "France", "category": "OEM", "members": ["DAHER / KODIAK / TBM"], "lights": ["Ultra"]}, {"id": "cubcrafters", "name": "CubCrafters", "domain": "cubcrafters.com", "country": "USA", "category": "OEM", "members": ["Cubcrafters"], "lights": ["Ultra"]}, {"id": "thrush", "name": "Thrush Aircraft", "domain": "thrushaircraft.com", "country": "USA", "category": "OEM", "members": ["Thrush Aircraft"], "lights": ["Omega", "Thor", "Titan", "Ultra"]}, {"id": "comac", "name": "COMAC", "domain": "comac.cc", "country": "China", "category": "OEM", "members": ["COMAC Beijing Aircraft Technology Research Institute"], "lights": ["Pegatron", "RedBaron", "Thor", "Ultra"]}, {"id": "zeppelin", "name": "Zeppelin", "domain": "zeppelin-nt.de", "country": "Germany", "category": "OEM", "members": ["ZLT Zeppelin Luftschifftechnik GmbH & Co KG"], "lights": ["RedBaron"]}, {"id": "lilium", "name": "Lilium", "domain": "lilium.com", "country": "Germany", "category": "eVTOL", "members": ["Lilium eAircraft GmbH"], "lights": ["Ultra"]}, {"id": "volocopter", "name": "Volocopter", "domain": "volocopter.com", "country": "Germany", "category": "eVTOL", "members": ["Volocopter GmbH"], "lights": ["MicroMax"]}, {"id": "ehang", "name": "EHang", "domain": "ehang.com", "country": "China", "category": "eVTOL", "members": ["Ehang Intelligent Equipment Co. Ltd."], "lights": ["Titan", "Ultra"]}, {"id": "autoflight", "name": "AutoFlight", "domain": "autoflight.com", "country": "China", "category": "eVTOL", "members": ["AUTOFLIGHT (KUNSHAN) CO.,LTD."], "lights": ["Hercules", "RedBaron", "Ultra"]}, {"id": "eviation", "name": "Eviation", "domain": "eviation.com", "country": "USA", "category": "eVTOL", "members": ["Eviation Tech Ltd"], "lights": ["Titan"]}, {"id": "regent", "name": "REGENT", "domain": "regentcraft.com", "country": "USA", "category": "eVTOL", "members": ["Regent Craft, Inc"], "lights": ["RedBaron"]}, {"id": "pyka", "name": "Pyka", "domain": "flypyka.com", "country": "USA", "category": "UAS", "members": ["Pyka Inc."], "lights": ["DroneV", "Posistrobe", "PowerBurst", "Titan", "Ultra"]}, {"id": "manna", "name": "Manna", "domain": "manna.aero", "country": "Ireland", "category": "UAS", "members": ["Manna Drone Ltd."], "lights": ["DroneV", "PowerBurst"]}, {"id": "draganfly", "name": "Draganfly", "domain": "draganfly.com", "country": "Canada", "category": "UAS", "members": ["Draganfly Innovations Inc"], "lights": ["DroneV"]}, {"id": "iceye", "name": "ICEYE", "domain": "iceye.com", "country": "Finland", "category": "UAS", "members": ["ICEYE España S.L."], "lights": ["DroneV", "MicroMax", "Ultra"]}, {"id": "bristow", "name": "Bristow", "domain": "bristowgroup.com", "country": "USA", "category": "Operators", "members": ["Bristow Group", "Bristow LLC", "Bristow Technical Services Limited", "Era Helicopters"], "lights": ["Samson", "Sapphire", "Titan"]}, {"id": "air-methods", "name": "Air Methods", "domain": "airmethods.com", "country": "USA", "category": "Operators", "members": ["Air Methods Corp."], "lights": ["Sapphire"]}, {"id": "metro-aviation", "name": "Metro Aviation", "domain": "metroaviation.com", "country": "USA", "category": "Operators", "members": ["Metro Aviation"], "lights": ["Sapphire"]}, {"id": "papillon", "name": "Papillon", "domain": "papillon.com", "country": "USA", "category": "Operators", "members": ["Papillon Grand Canyon Helicopters"], "lights": ["Ultra"]}, {"id": "rega", "name": "Rega", "domain": "rega.ch", "country": "Switzerland", "category": "Operators", "members": ["Rega / Swiss Air-Ambulance Ltd."], "lights": ["Sapphire"]}, {"id": "nla", "name": "Norsk Luftambulanse", "domain": "norskluftambulanse.no", "country": "Norway", "category": "Operators", "members": ["Norsk Luftambulanse AS"], "lights": ["Sapphire"]}, {"id": "adac", "name": "ADAC Luftrettung", "domain": "luftrettung.adac.de", "country": "Germany", "category": "Operators", "members": ["ADAC Heliservice GmbH"], "lights": ["Sapphire", "Titan"]}, {"id": "air-zermatt", "name": "Air Zermatt", "domain": "air-zermatt.ch", "country": "Switzerland", "category": "Operators", "members": ["Air Zermatt AG"], "lights": ["Titan", "Ultra"]}, {"id": "avincis", "name": "Avincis", "domain": "avincis.com", "country": "Spain", "category": "Operators", "members": ["Avincis", "Avincis Aviation Italia S.p.A."], "lights": ["Hercules", "RedBaron", "Sapphire", "Titan", "Ultra"]}, {"id": "ornge", "name": "Ornge", "domain": "ornge.ca", "country": "Canada", "category": "Operators", "members": ["ORNGE GLOBAL AIR", "Ornge Helicopter"], "lights": ["Sapphire"]}, {"id": "rfds", "name": "Royal Flying Doctor Service", "domain": "flyingdoctor.org.au", "country": "Australia", "category": "Operators", "members": ["R.F.D.S. Western Operations"], "lights": ["Sapphire"]}, {"id": "semar", "name": "Secretaría de Marina", "domain": "gob.mx", "country": "Mexico", "category": "Government", "members": ["Secretaria De Marina"], "lights": ["DroneV", "Nebulon", "Titan", "Ultra"]}, {"id": "raja", "name": "Finnish Border Guard", "domain": "raja.fi", "country": "Finland", "category": "Government", "members": ["RAJA - Finnish Border Guard"], "lights": ["Sapphire"]}, {"id": "lvmpd", "name": "Las Vegas Metropolitan Police", "domain": "lvmpd.com", "country": "USA", "category": "Government", "members": ["Las Vegas Metropolitan Police Department"], "lights": ["Samson", "Sapphire", "Thor", "Titan"]}, {"id": "sdfd", "name": "San Diego Fire-Rescue", "domain": "sandiego.gov", "country": "USA", "category": "Government", "members": ["SDFD Air Operations"], "lights": ["Sapphire"]}, {"id": "vvf", "name": "Vigili del Fuoco", "domain": "vigilfuoco.it", "country": "Italy", "category": "Government", "members": ["Nucleo Elicotteri VVF"], "lights": ["Sapphire"]}, {"id": "llnl", "name": "Lawrence Livermore National Laboratory", "domain": "llnl.gov", "country": "USA", "category": "Research", "members": ["Lawrence Livermore National Laboratory"], "lights": ["MicroMax"]}, {"id": "dso", "name": "DSO National Laboratories", "domain": "dso.org.sg", "country": "Singapore", "category": "Research", "members": ["DSO NATIONAL LABORATORIES"], "lights": ["DroneV"]}, {"id": "nlr", "name": "Royal NLR", "domain": "nlr.org", "country": "Netherlands", "category": "Research", "members": ["Royal NLR – Netherlands Aerospace Centre"], "lights": ["MicroMax"]}]</script>
+<script>
+const LABEL={"all": "All", "Defense": "Defense", "Government": "Government", "OEM": "Aircraft OEM", "eVTOL": "eVTOL", "UAS": "UAS", "Operators": "Operators", "Research": "Research"};
+const ALL=JSON.parse(document.getElementById('data').textContent).sort((a,b)=>a.name.localeCompare(b.name));
+let cat='all',q='';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const logo=(c,cls)=>c.logo?`<img class="${cls}" src="logos/${c.logo}" alt="${esc(c.name)}" loading="lazy">`:`<span class="${cls} gcw__word">${esc(c.name)}</span>`;
+function render(){const n=q.trim().toLowerCase();const shown=ALL.filter(c=>(cat==='all'||c.category===cat)&&(!n||c.name.toLowerCase().includes(n)||c.country.toLowerCase().includes(n)||c.lights.some(l=>l.toLowerCase().includes(n))));
+document.getElementById('count').textContent=shown.length+(shown.length===1?' company':' companies');
+document.getElementById('grid').innerHTML=shown.map(c=>`<button type="button" class="gcw__tile" data-id="${c.id}">${logo(c,'gcw__logo')}</button>`).join('');
+document.getElementById('empty').hidden=shown.length>0;}
+function open(c){document.getElementById('panel').innerHTML=`<button type="button" class="gcw__close" id="close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+<div class="gcw__panelhead">${logo(c,'gcw__panellogo')}<span class="gcw__kicker">${LABEL[c.category]||c.category}</span><h2 class="gcw__name">${esc(c.name)}</h2><p class="gcw__country">${esc(c.country)}</p></div>
+<div class="gcw__block"><span class="gcw__label">Aveo lights in service</span><ul class="gcw__lights">${c.lights.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
+${c.members.length>1?`<div class="gcw__block"><span class="gcw__label">Entities</span><p class="gcw__members">${esc(c.members.join(', '))}</p></div>`:''}`;
+document.getElementById('scrim').hidden=false;document.body.style.overflow='hidden';}
+function close(){document.getElementById('scrim').hidden=true;document.body.style.overflow='';}
+document.querySelectorAll('.gchip').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll('.gchip').forEach(x=>x.classList.toggle('gchip--on',x===b));render();});
+document.getElementById('q').oninput=e=>{q=e.target.value;render();};
+document.getElementById('grid').onclick=e=>{const t=e.target.closest('.gcw__tile');if(t)open(ALL.find(c=>c.id===t.dataset.id));};
+document.getElementById('scrim').onclick=e=>{if(e.target.id==='scrim'||e.target.closest('#close'))close();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+render();
+</script>
+</main>
+  <footer class="site-footer">
+    <div class="sitemap">
+      <div class="sitemap__cols">
+        <nav class="sitemap__col" aria-label="Dark Aveo">
+          <h2 class="sitemap__head">Dark Aveo, Defense</h2>
+          <a href="https://www.aveoengineering.com/dark-aveo-aviation">Aviation Lights &amp; Pods</a>
+          <a href="https://www.aveoengineering.com/dark-aveo-vehicle">Vehicle Lights &amp; Pods</a>
+          <a href="https://www.aveoengineering.com/dark-aveo-marine">Marine Lights &amp; Pods</a>
+          <a href="https://www.aveoengineering.com/dark-aveo-drones">Drones &amp; UAVs</a>
+          <a href="https://www.aveoengineering.com/dark-aveo-iguana">Aveo Autonomous</a>
+          <a href="https://www.aveoengineering.com/dark-aveo-aveovision">AveoVision Sensors</a>
+          <a href="https://www.aveoengineering.com/dark-aveo-carbon5d">Aveo Carbon 5D</a><a href="https://www.aveoengineering.com/dark-aveo-dunewall">Dunewall Boat Platform</a>
+        </nav>
+        <nav class="sitemap__col" aria-label="Pro Aveo">
+          <h2 class="sitemap__head">Pro Aveo, Civil &amp; Pro</h2>
+          <a href="https://www.aveoengineering.com/pro-aveo#pro-composites">Aveo5D Composites</a>
+          <a href="https://www.aveoengineering.com/pro-aveo#pro-avionics">Aveo5D Avionics</a>
+          <a href="https://www.aveoengineering.com/pro-aveo#pro-shark">AveoShark Marine</a>
+          <a href="https://www.aveoengineering.com/pro-aveo#pro-madmaxx">Aveo MadMaxx</a>
+          <a href="https://www.aveoengineering.com/pro-aveo#pro-autonomous">Aveo5D Autonomous</a>
+          <a href="https://www.aveoengineering.com/pro-aveo#pro-engineering">Engineering Services</a>
+        </nav>
+        <nav class="sitemap__col" aria-label="Light Aveo">
+          <h2 class="sitemap__head">Light Aveo, Lighting</h2>
+          <a href="https://www.aveoengineering.com/light-aveo#cat-heli">Helicopter Lighting</a>
+          <a href="https://www.aveoengineering.com/light-aveo#cat-search">Searchlights &amp; Light Pods</a>
+          <a href="https://www.aveoengineering.com/light-aveo#cat-interior">Interior &amp; Cabin</a>
+          <a href="https://www.aveoengineering.com/light-aveo#cat-drone">Drone Lighting</a>
+          <a href="https://www.aveoengineering.com/light-aveo#cat-commercial">Commercial Jets</a>
+          <a href="https://www.aveoengineering.com/light-aveo#cat-conforma">Conforma Wingtips</a>
+        </nav>
+        <nav class="sitemap__col" aria-label="Company">
+          <h2 class="sitemap__head">Company</h2>
+          <a href="https://www.aveoengineering.com/company">Company</a>
+          <a href="https://www.aveoengineering.com/about-aveo">About Aveo</a>
+          <a href="https://www.aveoengineering.com/adventure-capital">Adventure Capital</a>
+          <a href="https://www.aveoengineering.com/contact-aveo">Contact</a>
+          <a href="#mailingList">Join Mailing List</a>
+          <h2 class="sitemap__head">Divisions</h2>
+          <a href="https://www.aveoengineering.com/dark-aveo">Dark Aveo</a>
+          <a href="https://www.aveoengineering.com/pro-aveo">Pro Aveo</a>
+          <a href="https://www.aveoengineering.com/light-aveo">Light Aveo</a>
+        </nav>
+      </div>
+      <p class="sitemap__more">Custom requirement, or can't find what you need? Talk to Aveo at <a href="https://www.aveoengineering.com/mailto:inquiry@aveoengineering.com">inquiry@aveoengineering.com</a>.</p>
+      <div class="sitemap__bar">
+        <span class="sitemap__copy">©2026 Aveo Engineering Group, s.r.o. &amp; Aveo Engineering, LLC. All rights reserved.</span>
+        <span class="sitemap__legal">
+          <a href="https://www.aveoengineering.com/company-information">Company Information</a><span class="sep" aria-hidden="true">·</span>
+          <a href="https://www.aveoengineering.com/privacy">Privacy Policy</a><span class="sep" aria-hidden="true">·</span>
+          <a href="https://www.aveoengineering.com/terms">Terms of Use</a><span class="sep" aria-hidden="true">·</span>
+          Protected by US &amp; Foreign Patents
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function aveoSubmit(form, btn, onOk, onErr) {
+      var b = btn || form.querySelector('button[type="submit"]');
+      var orig = b ? b.firstChild && b.firstChild.textContent : null;
+      if (b) { b.disabled = true; if (b.firstChild && b.firstChild.nodeType === 3) b.firstChild.textContent = "Sending\u2026 "; }
+      function restore() { if (b) { b.disabled = false; if (orig !== null && b.firstChild && b.firstChild.nodeType === 3) b.firstChild.textContent = orig; } }
+      // A Turnstile token is single-use. Without this, every retry after a failed submit
+      // sent the already-consumed token and failed again (seen live 2026-12-03).
+      function resetTs() { try { var w = form.querySelector(".cf-turnstile"); if (w && window.turnstile) window.turnstile.reset(w); } catch (e) {} }
+      fetch("/api/form", { method: "POST", body: new FormData(form) })
+        .then(function (r) {
+          restore();
+          if (r.ok) return onOk();
+          resetTs();
+          // a 4xx may carry {error:"..."} explaining what the visitor should change
+          return r.json().then(
+            function (b) { return onErr(r.status, b && b.error); },
+            function () { return onErr(r.status); }
+          );
+        })
+        .catch(function () { restore(); resetTs(); onErr(0); });
+    }
+    function aveoErr(form, status, serverMsg) {
+      var el = form.querySelector(".form-err");
+      if (!el) {
+        el = document.createElement("p");
+        el.className = "form-err";
+        el.setAttribute("role", "alert");
+        el.style.cssText = "margin-top:10px;font-size:13px;color:#EC2125";
+        form.appendChild(el);
+      }
+      el.textContent = serverMsg
+        ? serverMsg
+        : status === 429
+          ? "Too many attempts. Please try again in a few minutes."
+          : "Something went wrong. Please email inquiry@aveoengineering.com directly.";
+    }
+    /* ---- header stuck state ---- */
+    var header = document.getElementById("header");
+    function onScroll() { if (header) header.classList.toggle("is-stuck", window.scrollY > 40); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    /* ---- reveal on scroll ---- */
+    (function () {
+      var els = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+      if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      els.forEach(function (e) { io.observe(e); });
+      /* safety: reveal anything still hidden after load */
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          els.forEach(function (e) {
+            var r = e.getBoundingClientRect();
+            if (r.top < window.innerHeight) e.classList.add("in");
+          });
+        }, 200);
+      });
+    })();
+
+    /* ---- enquiry form ---- */
+    var enquiryForm = document.getElementById("enquiryForm");
+    var enquiryDone = document.getElementById("enquiryDone");
+    /* reveal "Other" free-text field when the topic is Other */
+    var topicSel = document.getElementById("f-topic");
+    var otherField = document.getElementById("otherField");
+    if (topicSel && otherField) {
+      topicSel.addEventListener("change", function () {
+        var isOther = topicSel.value === "other";
+        otherField.hidden = !isOther;
+        var inp = document.getElementById("f-other");
+        if (inp) { inp.required = isOther; if (isOther) inp.focus(); }
+      });
+    }
+    if (enquiryForm) {
+      enquiryForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!enquiryForm.checkValidity()) { enquiryForm.reportValidity(); return; }
+        aveoSubmit(enquiryForm, null, function () {
+          enquiryForm.classList.add("is-sent");
+          if (enquiryDone) { enquiryDone.classList.add("show"); }
+        }, function (st, msg) { aveoErr(enquiryForm, st, msg); });
+      });
+    }
+
+    /* ---- mailing list ---- */
+    var mailband = document.getElementById("mailingList");
+    var mailForm = document.getElementById("mailForm");
+    if (mailForm && mailband) {
+      mailForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!mailForm.checkValidity()) { mailForm.reportValidity(); return; }
+        aveoSubmit(mailForm, null, function () { mailband.classList.add("is-done"); },
+          function (st, msg) { aveoErr(mailForm, st, msg); });
+      });
+    }
+
+    /* ---- social icons (matches site footer) ---- */
+    var contactSocials = document.getElementById("contactSocials");
+    if (contactSocials) {
+      var SOC = {
+        LinkedIn: '<path d="M4.98 3.5a2 2 0 11-.01 4.001A2 2 0 014.98 3.5zM3 8.5h4V21H3zM9 8.5h3.8v1.7h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z" fill="currentColor"/>',
+        YouTube: '<path d="M23 7.5a3 3 0 00-2.1-2.1C19 4.9 12 4.9 12 4.9s-7 0-8.9.5A3 3 0 001 7.5C.5 9.4.5 12 .5 12s0 2.6.5 4.5A3 3 0 003.1 18.6c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0023 16.5c.5-1.9.5-4.5.5-4.5s0-2.6-.5-4.5zM9.8 15.3V8.7l5.7 3.3z" fill="currentColor"/>',
+        X: '<path d="M17.5 3h3l-6.6 7.5L21.8 21h-5.9l-4.3-5.6L6.5 21H3.5l7-8L2.6 3h6l3.9 5.1zM16.4 19.2h1.7L7.7 4.7H5.9z" fill="currentColor"/>',
+        Instagram: '<path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.2 15.58 2.2 15.2 2.2 12s0-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.74.07-1.14.05-1.76.24-2.17.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.17C2.4 8.5 2.4 8.85 2.4 12s0 3.5.07 4.74c.05 1.14.24 1.76.4 2.17.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.17.4 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c1.14-.05 1.76-.24 2.17-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.17.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.05-1.14-.24-1.76-.4-2.17a3.6 3.6 0 00-.88-1.35 3.6 3.6 0 00-1.35-.88c-.41-.16-1.03-.35-2.17-.4C15.5 4.01 15.15 4 12 4zm0 3.06A4.94 4.94 0 1012 17a4.94 4.94 0 000-9.88zm0 8.14A3.2 3.2 0 1112 8.8a3.2 3.2 0 010 6.4zm6.3-8.34a1.15 1.15 0 11-2.3 0 1.15 1.15 0 012.3 0z" fill="currentColor"/>'
+      };
+      var SOC_URLS = {
+        LinkedIn: "https://www.linkedin.com/company/aveo-engineering",
+        YouTube: "https://www.youtube.com/@AveoEngineering",
+        Instagram: "https://www.instagram.com/aveoengineering/"
+      };
+      Object.keys(SOC).filter(function (n) { return SOC_URLS[n]; }).forEach(function (name) {
+        contactSocials.insertAdjacentHTML("beforeend",
+          '<a class="cinfo__soc" href="https://www.aveoengineering.com/' + SOC_URLS[name] + '" target="_blank" rel="noopener" aria-label="' + name + '"><svg viewBox="0 0 24 24" fill="none">' + SOC[name] + "</svg></a>");
+      });
+    }
+  </script>
+
+<!-- AVEO-MNAV:start -->
+<style>
+/* hamburger: subtle */
+.mnav-btn{display:none;position:fixed;top:16px;right:18px;width:44px;height:44px;z-index:1200;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px;background:transparent;
+  border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mnav-btn span{display:block;width:22px;height:1.5px;border-radius:2px;
+  background:rgba(255,255,255,.68);transition:transform .3s ease,opacity .2s ease,background .2s ease}
+.mnav-btn[aria-expanded="true"] span{background:#EC2125}
+.mnav-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.mnav-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mnav-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* menu overlay: Apple-style clean, top-aligned */
+.mnav{position:fixed;inset:0;z-index:1150;background:#0a0b0d;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  padding:calc(env(safe-area-inset-top,0px) + 92px) 30px 48px;
+  opacity:0;visibility:hidden;pointer-events:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  transition:opacity .34s ease,visibility 0s linear .34s}
+.mnav.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .34s ease,visibility 0s}
+/* Apple-style staggered item reveal */
+.mnav>a,.mnav>.m-acc{opacity:0;transform:translateY(12px);
+  transition:opacity .5s cubic-bezier(0.16,1,0.3,1),transform .5s cubic-bezier(0.16,1,0.3,1)}
+.mnav.open>a,.mnav.open>.m-acc{opacity:1;transform:none}
+.mnav.open>:nth-child(1){transition-delay:.05s}
+.mnav.open>:nth-child(2){transition-delay:.11s}
+.mnav.open>:nth-child(3){transition-delay:.17s}
+.mnav.open>:nth-child(4){transition-delay:.23s}
+.mnav.open>:nth-child(5){transition-delay:.29s}
+.mnav.open>:nth-child(6){transition-delay:.35s}
+.mnav a,.mnav .m-acc-head{color:#f4f5f7;text-decoration:none;font-size:1.75rem;font-weight:600;
+  letter-spacing:-.01em;line-height:1.1;padding:16px 0;display:flex;align-items:center;
+  width:100%;background:transparent;border:0;text-align:left;cursor:pointer;font-family:inherit}
+.mnav>a:hover,.mnav>a:active,.mnav .m-acc-head:active{color:rgba(236,33,37,.72)}
+/* About accordion */
+.m-acc-head{justify-content:space-between}
+.m-acc-head .chev{width:15px;height:15px;opacity:.45;transition:transform .28s ease;flex:0 0 auto;margin-left:16px}
+.m-acc.open .m-acc-head .chev{transform:rotate(180deg)}
+.m-acc-sub{position:relative;overflow:hidden;max-height:0;opacity:0;
+  transition:max-height .42s cubic-bezier(0.16,1,0.3,1),opacity .3s ease}
+.m-acc-sub::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:rgba(236,33,37,.5);transform:scaleY(0);transform-origin:top;
+  transition:transform .5s cubic-bezier(0.16,1,0.3,1)}
+.m-acc.open .m-acc-sub::before{transform:scaleY(1)}
+.m-acc.open .m-acc-sub{max-height:700px;opacity:1}
+.m-acc-sub a{font-size:1.15rem;font-weight:500;color:#c7cad0;padding:12px 0 12px 2px;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s ease,transform .4s cubic-bezier(0.16,1,0.3,1),color .18s ease}
+.m-acc.open .m-acc-sub a{opacity:.9;transform:none}
+.m-acc.open .m-acc-sub a:nth-child(1){transition-delay:.05s}
+.m-acc.open .m-acc-sub a:nth-child(2){transition-delay:.1s}
+.m-acc.open .m-acc-sub a:nth-child(3){transition-delay:.15s}
+.m-acc.open .m-acc-sub a:nth-child(4){transition-delay:.2s}
+.m-acc.open .m-acc-sub a:nth-child(5){transition-delay:.25s}
+.m-acc.open .m-acc-sub a:nth-child(6){transition-delay:.3s}
+.m-acc.open .m-acc-sub a:nth-child(7){transition-delay:.35s}
+.m-acc.open .m-acc-sub a:nth-child(8){transition-delay:.4s}
+.m-acc-sub a:active{color:rgba(236,33,37,.72)}
+/* --- subtle red accents (touch-friendly) --- */
+.mnav>a,.m-acc-head{position:relative}
+.mnav>a::before,.m-acc-head::before{content:"";position:absolute;left:-30px;top:50%;
+  width:3px;height:56%;background:#EC2125;border-radius:2px;
+  transform:translateY(-50%) scaleY(0);transform-origin:center;transition:transform .24s cubic-bezier(0.16,1,0.3,1)}
+.mnav>a:active::before,.m-acc-head:active::before{transform:translateY(-50%) scaleY(1)}
+.m-acc.open>.m-acc-head{color:#f4f5f7}
+.m-acc.open>.m-acc-head::before{transform:translateY(-50%) scaleY(1)}
+.m-acc.open .m-acc-head .chev{opacity:1}
+.m-acc.open .m-acc-sub{padding-left:16px;margin:2px 0 8px}
+body.mnav-lock{overflow:hidden;position:fixed;left:0;right:0;width:100%}
+.mnav{overscroll-behavior:contain}
+@media (max-width:820px){
+  html.mnav-on .header .nav{display:none!important}
+  html.mnav-on .mnav-btn{display:flex}
+  /* keep the logo + menu out of the status-bar / Dynamic Island row */
+  html.mnav-on .header{top:calc(env(safe-area-inset-top, 0px) + 26px)!important}
+  html.mnav-on .mnav-btn{top:calc(env(safe-area-inset-top, 0px) + 22px)!important;position:fixed!important}
+  /* keep the X pinned while the menu is open so it never scrolls off */
+  html.mnav-on .mnav-btn[aria-expanded="true"]{position:fixed!important}
+
+  /* logo + hamburger travel with the scroll, nothing behind them */
+  html.mnav-on .header{position:fixed!important;z-index:1150}
+  html.mnav-on .header,
+  html.mnav-on .header.is-stuck{background:transparent!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    border-bottom-color:transparent!important;box-shadow:none!important}
+  html.mnav-on .header::before,
+  html.mnav-on .header.is-stuck::before{content:none!important;background:none!important;opacity:0!important}
+  html.mnav-on .mnav-btn{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+  /* tiny zoom-out of the hero video on phones */
+  .hero__video{transform:translate(-50%,-50%) scale(0.94)}
+  /* slightly smaller hero buttons on phones */
+  .hero__actions .btn--footer{padding:7px 15px;font-size:12.5px}
+  .scroll-down__text{font-size:12.5px}
+  .scroll-down__circle{width:19px;height:19px}
+  /* remove the bottom-reveal glass nav dock on phones */
+  .dock{display:none!important}
+  /* footer sitemap → Apple-style accordion on phones */
+  .sitemap{margin-top:clamp(38px,9vw,60px);padding:clamp(8px,3vw,16px) 2px clamp(20px,5vw,28px)}
+  .sitemap__cols{display:none}
+  .sitemap__acc{display:block}
+  .smacc{border-top:1px solid rgba(255,255,255,0.12)}
+  .smacc:last-of-type{border-bottom:1px solid rgba(255,255,255,0.12)}
+  .smacc__head{width:100%;background:none;border:0;cursor:pointer;color:#f4f5f7;
+    font-family:"Inter Tight",sans-serif;font-size:15px;font-weight:500;letter-spacing:.005em;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 6px;text-align:left}
+  .smacc__head .chev{width:17px;height:17px;flex:none;color:rgba(255,255,255,.55);
+    transition:transform .32s cubic-bezier(0.16,1,0.3,1)}
+  .smacc.open .smacc__head .chev{transform:rotate(180deg)}
+  .smacc__body{overflow:hidden;max-height:0;opacity:0;
+    transition:max-height .4s cubic-bezier(0.16,1,0.3,1),opacity .3s ease}
+  .smacc.open .smacc__body{max-height:520px;opacity:1}
+  .smacc__body a{display:block;color:rgba(255,255,255,0.56);font-size:14.5px;line-height:1.2;
+    letter-spacing:.005em;padding:11px 6px 11px 6px}
+  .smacc__body a:active{color:rgba(236,33,37,.72)}
+  .smacc__body a:last-child{padding-bottom:16px}
+  .sitemap__more{margin-top:clamp(28px,6vw,38px);font-size:14px;padding:0 6px;text-align:left}
+  .sitemap__bar{gap:8px 18px;font-size:12px;text-align:left;justify-content:flex-start}
+}
+</style>
+<script>
+(function(){
+  var CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  function init(){
+    var header=document.querySelector('.header'), nav=document.querySelector('.header .nav');
+    if(!header||!nav||document.querySelector('.mnav-btn'))return;
+    var btn=document.createElement('button');
+    btn.className='mnav-btn';btn.type='button';
+    btn.setAttribute('aria-label','Menu');btn.setAttribute('aria-expanded','false');
+    btn.innerHTML='<span></span><span></span><span></span>';
+    var menu=document.createElement('nav');menu.className='mnav';menu.setAttribute('aria-label','Menu');
+    var SUBS={
+      'dark-aveo':[
+        ['dark-aveo-aviation','Aviation Lights & Pods'],
+        ['dark-aveo-vehicle','Vehicle Lights & Pods'],
+        ['dark-aveo-marine','Marine Lights & Pods'],
+        ['dark-aveo-drones','Drones & UAVs'],
+        ['dark-aveo-iguana','Aveo Autonomous'],
+        ['dark-aveo-aveovision','AveoVision Sensors'],
+        ['dark-aveo-carbon5d','Aveo Carbon 5D']
+      ],
+      'pro-aveo':[
+        ['pro-aveo#pro-composites','Aveo5D Composites'],
+        ['pro-aveo#pro-avionics','Aveo5D Avionics'],
+        ['pro-aveo#pro-shark','AveoShark Marine'],
+        ['pro-aveo#pro-madmaxx','Aveo MadMaxx'],
+        ['pro-aveo#pro-autonomous','Aveo5D Autonomous'],
+        ['pro-aveo#pro-engineering','Engineering Services']
+      ],
+      'light-aveo':[
+        ['light-aveo#cat-heli','Helicopter Lighting'],
+        ['light-aveo#cat-search','Searchlights & Light Pods'],
+        ['light-aveo#cat-interior','Interior & Cabin'],
+        ['light-aveo#cat-drone','Drone Lighting'],
+        ['light-aveo#cat-commercial','Commercial Jets'],
+        ['light-aveo#cat-conforma','Conforma Wingtips']
+      ]
+    };
+    function buildAcc(label,pairs){
+      var acc=document.createElement('div');acc.className='m-acc';
+      var head=document.createElement('button');head.type='button';head.className='m-acc-head';
+      head.setAttribute('aria-expanded','false');
+      head.innerHTML='<span>'+label+'</span>'+CHEV;
+      var sub=document.createElement('div');sub.className='m-acc-sub';
+      pairs.forEach(function(p){var l=document.createElement('a');l.setAttribute('href',p[0]);l.textContent=p[1];sub.appendChild(l);});
+      head.addEventListener('click',function(e){e.stopPropagation();
+        var open=acc.classList.toggle('open');head.setAttribute('aria-expanded',open?'true':'false');});
+      acc.appendChild(head);acc.appendChild(sub);return acc;
+    }
+    Array.prototype.forEach.call(nav.children,function(item){
+      if(item.classList && item.classList.contains('nav__item')){
+        var topLink=item.querySelector('.nav__link'), subMenu=item.querySelector('.nav__menu');
+        if(!topLink){return;}
+        var pairs=[],seen={};
+        if(subMenu){Array.prototype.forEach.call(subMenu.querySelectorAll('a'),function(a){
+          var href=a.getAttribute('href');if(!href||seen[href])return;seen[href]=1;
+          pairs.push([href,a.textContent.trim()]);
+        });}
+        menu.appendChild(buildAcc(topLink.textContent.trim(),pairs));
+      } else if(item.tagName==='A'){
+        var href=item.getAttribute('href'), label=item.textContent.trim();
+        if(SUBS[href]){
+          menu.appendChild(buildAcc(label,[[href,'Overview']].concat(SUBS[href])));
+        } else {
+          var l=document.createElement('a');l.setAttribute('href',href);l.textContent=label;menu.appendChild(l);
+        }
+      }
+    });
+    document.body.appendChild(btn);document.body.appendChild(menu);
+    var savedY=0;
+    function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');
+      document.body.classList.remove('mnav-lock');
+      document.body.style.top='';window.scrollTo(0,savedY);}
+    function open(){savedY=window.scrollY||window.pageYOffset||0;
+      menu.classList.add('open');btn.setAttribute('aria-expanded','true');
+      document.body.style.top=(-savedY)+'px';document.body.classList.add('mnav-lock');}
+    btn.addEventListener('click',function(){menu.classList.contains('open')?close():open();});
+    menu.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+    document.documentElement.classList.add('mnav-on');
+
+    /* the header lives inside .hero, which GSAP scales + blurs: that traps
+       position:fixed. On phones, lift it to body level so it can travel. */
+    var hdr=document.querySelector('.header');
+    if(hdr && hdr.parentElement!==document.body && window.matchMedia('(max-width:820px)').matches){
+      document.body.insertBefore(hdr, document.body.firstChild);
+    }
+
+    /* seamless travelling header: scrim fades in once you move,
+       both logo + hamburger tuck away on scroll-down, return on scroll-up */
+    var root=document.documentElement, lastY=window.scrollY||0, tick=0;
+    function onScroll(){
+      if(tick) return;
+      tick=requestAnimationFrame(function(){
+        tick=0;
+        var y=window.scrollY||window.pageYOffset||0;
+        if(document.body.classList.contains('mnav-lock')) { lastY=y; return; }
+        root.classList.toggle('mnav-scrolled', y>24);
+        lastY=y;
+      });
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  }
+  document.readyState!=='loading'?init():document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+<!-- AVEO-MNAV:end -->
+<!-- AVEO-FOOTACC -->
+<script>
+(function(){
+  var CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  function init(){
+    var cols=document.querySelector('.sitemap .sitemap__cols');
+    if(!cols||document.querySelector('.sitemap__acc'))return;
+    var groups=[];
+    Array.prototype.forEach.call(cols.querySelectorAll('.sitemap__head'),function(h){
+      var links=[],n=h.nextElementSibling;
+      while(n && n.tagName==='A'){links.push([n.getAttribute('href'),n.textContent.trim()]);n=n.nextElementSibling;}
+      groups.push([h.textContent.trim(),links]);
+    });
+    if(!groups.length)return;
+    var acc=document.createElement('div');acc.className='sitemap__acc';
+    groups.forEach(function(g){
+      var item=document.createElement('div');item.className='smacc';
+      var head=document.createElement('button');head.type='button';head.className='smacc__head';
+      head.setAttribute('aria-expanded','false');
+      head.innerHTML='<span>'+g[0]+'</span>'+CHEV;
+      var body=document.createElement('div');body.className='smacc__body';
+      g[1].forEach(function(p){var a=document.createElement('a');a.setAttribute('href',p[0]);a.textContent=p[1];body.appendChild(a);});
+      head.addEventListener('click',function(){
+        var open=item.classList.toggle('open');head.setAttribute('aria-expanded',open?'true':'false');});
+      item.appendChild(head);item.appendChild(body);acc.appendChild(item);
+    });
+    cols.parentNode.insertBefore(acc,cols.nextSibling);
+  }
+  document.readyState!=='loading'?init():document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+<!-- AVEO-FOOTACC:end -->
+<!-- AVEO-READMORE -->
+<script>
+(function(){
+  if(!window.matchMedia('(max-width:820px)').matches) return;
+  var SEL='.subcat__lead, .av-sub__text, .pshow__intro, .mat__body, .frow__lede, .jolt-sub, .c5-gd, .comp__copy, .comp__coatings';
+  var CLOSED=140, MIN_GAIN=95;
+  var CHEV='<svg viewBox="0 0 9 6" fill="none" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function build(){
+    [].slice.call(document.querySelectorAll(SEL)).forEach(function(el){
+      if(el.dataset.rm) return;
+      if(el.closest('.rm')) return;
+      if(el.scrollHeight < CLOSED + MIN_GAIN) return;
+      el.dataset.rm='1';
+      el.classList.add('rm','rm--closed');
+      var b=document.createElement('button');
+      b.type='button'; b.className='rm-btn'; b.setAttribute('aria-expanded','false');
+      b.innerHTML='<span>Read more</span>'+CHEV;
+      el.parentNode.insertBefore(b, el.nextSibling);
+      b.addEventListener('click',function(){
+        var open=el.classList.toggle('rm--closed')===false;
+        b.setAttribute('aria-expanded', open?'true':'false');
+        b.querySelector('span').textContent = open ? 'Read less' : 'Read more';
+        if(!open){
+          var r=el.getBoundingClientRect();
+          if(r.top<70) window.scrollTo({top:r.top+window.scrollY-90,behavior:'smooth'});
+        }
+      });
+    });
+  }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){setTimeout(build,60);});
+  else setTimeout(build,300);
+  setTimeout(build,1200);
+})();
+</script>
+<!-- AVEO-CHERO -->
+<script>
+(function(){
+  if(!window.matchMedia('(max-width:820px)').matches) return;
+  var img=document.querySelector('.chero__bg img');
+  if(img) img.src='media/contact-hero-mobile.jpg';
+})();
+</script>
+<!-- AVEO-ZN:start --><script>
+(function () {
+  var t;
+  window.addEventListener("click", function (e) {
+    if (window.innerWidth - e.clientX > 80 || window.innerHeight - e.clientY > 80) return;
+    var el = document.getElementById("zn-mark");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "zn-mark";
+      el.textContent = "ZN";
+      el.style.cssText = "position:fixed;right:18px;bottom:14px;z-index:99999;" +
+        "font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:28px;" +
+        "letter-spacing:0.08em;color:#EC2125;pointer-events:none;opacity:0;" +
+        "transition:opacity .25s ease";
+      document.body.appendChild(el);
+    }
+    clearTimeout(t);
+    requestAnimationFrame(function () { el.style.opacity = "1"; });
+    t = setTimeout(function () { el.style.opacity = "0"; }, 1000);
+  });
+})();
+</script><!-- AVEO-ZN:end -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>
