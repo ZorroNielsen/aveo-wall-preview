@@ -394,7 +394,7 @@ input[type="checkbox"]:focus-visible { outline-offset: 3px !important; }
   <link rel="icon" href="https://www.aveoengineering.com/favicon.ico?v=2" sizes="any" />
   <link rel="icon" type="image/png" sizes="512x512" href="https://www.aveoengineering.com/media/favicon-aveo-512.png?v=2" />
   <link rel="apple-touch-icon" href="https://www.aveoengineering.com/media/favicon-aveo-180.png?v=2" />
-<link rel="stylesheet" href="partners.css" />
+<link rel="stylesheet" href="partners.css?v=1796786468" />
 <style>.gcw__scrim[hidden]{display:none}</style>
 </head>
 <body>
@@ -441,7 +441,7 @@ const LABEL={"all": "All", "Defense": "Defense", "Government": "Government", "OE
 const ALL=JSON.parse(document.getElementById('data').textContent).sort((a,b)=>a.name.localeCompare(b.name));
 let cat='all',q='';
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const logo=(c,cls)=>c.logo?`<img class="${cls}" src="logos/${c.logo}" alt="${esc(c.name)}" loading="lazy">`:`<span class="${cls} gcw__word">${esc(c.name)}</span>`;
+const logo=(c,cls)=>c.logo?`<img class="${cls}" src="logos/${c.logo}?v=1796786468" alt="${esc(c.name)}" loading="lazy">`:`<span class="${cls} gcw__word">${esc(c.name)}</span>`;
 function render(){const n=q.trim().toLowerCase();const shown=ALL.filter(c=>(cat==='all'||c.category===cat)&&(!n||c.name.toLowerCase().includes(n)||c.country.toLowerCase().includes(n)||c.lights.some(l=>l.toLowerCase().includes(n))));
 document.getElementById('count').textContent=shown.length+(shown.length===1?' company':' companies');
 document.getElementById('grid').innerHTML=shown.map(c=>`<button type="button" class="gcw__tile" data-id="${c.id}">${logo(c,'gcw__logo')}</button>`).join('');
